@@ -1,0 +1,44 @@
+{
+  "name": "n8n-nodes-claude-opus-5-6",
+  "version": "0.1.0",
+  "description": "Claude Opus 5.6 API n8n community node and zero-install native HTTP workflows via BeatAPI \u2014 Messages API, $0.07/1M Prompt Caching & Day-1 swap from claude-opus-5-5.",
+  "license": "MIT",
+  "author": "BeatAPI",
+  "keywords": [
+    "n8n-community-node-package",
+    "claude-opus-5-6",
+    "claude-opus-5-5",
+    "beatapi"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "workflows",
+    "assets/readme-hero.webp"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/BeatApiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ClaudeOpus56/ClaudeOpus56.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "~5.8.3",
+    "n8n-workflow": "^1.82.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6.git"
+  },
+  "homepage": "https://beatapi.io/claude-opus-5-5-api"
+}

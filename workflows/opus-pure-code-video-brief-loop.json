@@ -1,0 +1,96 @@
+{
+  "name": "Pure-Code Video HTML Critique Loop (window.seek(t) on BeatAPI)",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2",
+      "name": "Generate Scene Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.beatapi.io/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 4096, system: [{ type: 'text', text: 'Output a single self-contained HTML file exposing window.seek(t) for 60fps capture with zero external assets.', cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: 'Create a 10-second minimalist geometric orbital animation.' }] }) }}"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Self-Critique Pass",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        240
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.beatapi.io/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 4096, messages: [{ role: 'user', content: 'Audit this HTML draft for non-deterministic timers or missing window.seek(t) logic and return the minimal diff: ' + JSON.stringify($json.content) }] }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Generate Scene Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Scene Draft": {
+      "main": [
+        [
+          {
+            "node": "Self-Critique Pass",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Claude Opus 5.6 Day-1 Release Probe (BeatAPI /v1/models)",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        240
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "GET BeatAPI Models",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        240
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.beatapi.io/v1/models",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Detect Opus 5.6 ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        240
+      ],
+      "parameters": {
+        "jsCode": "const ids = ($input.first().json.data || []).map(m => m.id).filter(Boolean).sort();\nconst claudeIds = ids.filter(id => /claude|opus/i.test(id));\nconst opus56 = claudeIds.filter(id => /5[-.]6/.test(id));\nreturn [{ json: { opus_5_6_detected: opus56.length > 0, opus_5_6_models: opus56, live_claude_models: claudeIds } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "GET BeatAPI Models",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET BeatAPI Models": {
+      "main": [
+        [
+          {
+            "node": "Detect Opus 5.6 ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
