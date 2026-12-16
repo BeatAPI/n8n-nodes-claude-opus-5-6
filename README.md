@@ -2,7 +2,7 @@
 
 [Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6)
 
-# Claude Opus 5.6 API for n8n (`n8n-nodes-claude-opus-5-6`)
+# Claude Opus 5.6 API for n8n (`@beatapi/n8n-nodes-claude-opus-5-6`)
 
 n8n community node plus **3 zero-install native HTTP workflows** for Anthropic Messages API, ephemeral Prompt Caching (`$0.07/1M` cached reads on BeatAPI), and Day-1 model swap from live **`claude-opus-5-5`** to Claude Opus 5.6.
 
@@ -20,12 +20,16 @@ In n8n, select **Import from File** and create one **Header Auth** credential (`
 
 ## Install the Community Node (Self-Hosted n8n)
 
-Build locally and install into your n8n custom nodes directory:
+Install directly from npm (in n8n **Settings → Community Nodes**, enter `@beatapi/n8n-nodes-claude-opus-5-6`), or install via CLI:
+
+```sh
+npm install @beatapi/n8n-nodes-claude-opus-5-6
+```
+
+Or build locally from source:
 
 ```sh
 npm ci && npm run build && npm test
-npm pack
-# npm install /absolute/path/to/n8n-nodes-claude-opus-5-6-0.1.0.tgz
 ```
 
 Restart n8n, add **Claude Opus 5.6 (BeatAPI)**, and select a **BeatAPI API** credential. Supported operations:

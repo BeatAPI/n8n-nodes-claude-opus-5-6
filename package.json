@@ -1,5 +1,5 @@
 {
-  "name": "n8n-nodes-claude-opus-5-6",
+  "name": "@beatapi/n8n-nodes-claude-opus-5-6",
   "version": "0.1.0",
   "description": "Claude Opus 5.6 API n8n community node and zero-install native HTTP workflows via BeatAPI \u2014 Messages API, $0.07/1M Prompt Caching & Day-1 swap from claude-opus-5-5.",
   "license": "MIT",
@@ -40,5 +40,8 @@
     "type": "git",
     "url": "https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6.git"
   },
-  "homepage": "https://beatapi.io/claude-opus-5-5-api"
+  "homepage": "https://beatapi.io/claude-opus-5-5-api",
+  "publishConfig": {
+    "access": "public"
+  }
 }
