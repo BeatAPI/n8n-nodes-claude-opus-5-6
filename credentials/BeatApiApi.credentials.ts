@@ -3,7 +3,7 @@ import type { IAuthenticateGeneric, ICredentialType, INodeProperties } from 'n8n
 export class BeatApiApi implements ICredentialType {
   name = 'beatApiApi';
   displayName = 'BeatAPI API';
-  documentationUrl = 'https://docs.beatapi.io';
+  documentationUrl = 'https://docs.beatapi.io/api-reference/text-api/claude-messages';
   properties: INodeProperties[] = [
     {
       displayName: 'API Key',

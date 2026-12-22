@@ -1,5 +1,5 @@
 {
-  "name": "Pure-Code Video HTML Critique Loop (window.seek(t) on BeatAPI)",
+  "name": "Pure-Code Video HTML Critique Loop (Claude Opus 5.6 on BeatAPI)",
   "nodes": [
     {
       "id": "1",
@@ -23,7 +23,7 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "https://api.beatapi.io/v1/messages",
+        "url": "https://direct.beatapi.io/v1/messages",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
@@ -37,7 +37,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 4096, system: [{ type: 'text', text: 'Output a single self-contained HTML file exposing window.seek(t) for 60fps capture with zero external assets.', cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: 'Create a 10-second minimalist geometric orbital animation.' }] }) }}"
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-5-6', max_tokens: 4096, system: [{ type: 'text', text: 'Output a single self-contained HTML file exposing window.seek(t) for 60fps capture with zero external assets.', cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: 'Create a 10-second minimalist geometric orbital animation.' }] }) }}"
       }
     },
     {
@@ -51,7 +51,7 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "https://api.beatapi.io/v1/messages",
+        "url": "https://direct.beatapi.io/v1/messages",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
@@ -65,7 +65,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 4096, messages: [{ role: 'user', content: 'Audit this HTML draft for non-deterministic timers or missing window.seek(t) logic and return the minimal diff: ' + JSON.stringify($json.content) }] }) }}"
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-opus-5-6', max_tokens: 4096, messages: [{ role: 'user', content: 'Audit this HTML draft for non-deterministic timers or missing window.seek(t) logic and return the minimal diff: ' + JSON.stringify($json.content) }] }) }}"
       }
     }
   ],

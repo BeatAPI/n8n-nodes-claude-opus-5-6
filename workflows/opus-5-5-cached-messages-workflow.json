@@ -1,5 +1,5 @@
 {
-  "name": "Claude Opus 5.5 -> 5.6 Cached Messages API (BeatAPI)",
+  "name": "Claude Opus 5.6 & Sonnet 5.6 Cached Messages API (BeatAPI)",
   "nodes": [
     {
       "id": "1",
@@ -28,7 +28,7 @@
               "id": "m1",
               "name": "claude_model",
               "type": "string",
-              "value": "claude-opus-5-5"
+              "value": "claude-opus-5-6"
             },
             {
               "id": "s1",
@@ -57,7 +57,7 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "https://api.beatapi.io/v1/messages",
+        "url": "https://direct.beatapi.io/v1/messages",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,

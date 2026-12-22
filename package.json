@@ -1,12 +1,13 @@
 {
   "name": "@beatapi/n8n-nodes-claude-opus-5-6",
-  "version": "0.1.0",
-  "description": "Claude Opus 5.6 API n8n community node and zero-install native HTTP workflows via BeatAPI — Messages API, $0.07/1M Prompt Caching & Day-1 swap from claude-opus-5-5.",
+  "version": "0.2.0",
+  "description": "LIVE Claude Opus 5.6 ($1.40/$7.00) & Sonnet 5.6 ($0.70/$3.50) n8n community node and zero-install native HTTP workflows via BeatAPI (65% off, $0.07/1M Prompt Caching).",
   "license": "MIT",
   "author": "BeatAPI",
   "keywords": [
     "n8n-community-node-package",
     "claude-opus-5-6",
+    "claude-sonnet-5-6",
     "claude-opus-5-5",
     "beatapi"
   ],

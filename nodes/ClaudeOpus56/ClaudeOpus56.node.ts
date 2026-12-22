@@ -7,7 +7,7 @@ export class ClaudeOpus56 implements INodeType {
     name: 'claudeOpus56',
     group: ['transform'],
     version: 1,
-    description: 'Call Anthropic Messages API with Prompt Caching ($0.07/1M) on live claude-opus-5-5 and swap to Opus 5.6 on Day 1.',
+    description: 'Call LIVE Claude Opus 5.6 ($1.40/$7.00) & Sonnet 5.6 ($0.70/$3.50) via BeatAPI Anthropic Messages API with $0.07/1M Prompt Caching (65% off).',
     defaults: { name: 'Claude Opus 5.6 (BeatAPI)' },
     inputs: ['main'],
     outputs: ['main'],
@@ -22,15 +22,21 @@ export class ClaudeOpus56 implements INodeType {
         options: [
           { name: 'Messages API', value: 'messages', action: 'Send a Claude Messages API request' },
           { name: 'Cached Messages API (Prompt Caching)', value: 'cachedMessages', action: 'Send a cached system prompt request' },
-          { name: 'Probe /v1/models (Opus 5.6 Release Check)', value: 'probe', action: 'Check BeatAPI /v1/models for Opus 5.6' },
+          { name: 'List /v1/models (Live Claude 5.6 Check)', value: 'probe', action: 'List live Claude 5.6 models on BeatAPI' },
         ],
       },
       {
         displayName: 'Model ID',
         name: 'model',
-        type: 'string',
-        default: 'claude-opus-5-5',
-        description: 'Live flagship today is claude-opus-5-5 (65% off). Swap to the official Opus 5.6 model ID on Day 1.',
+        type: 'options',
+        default: 'claude-opus-5-6',
+        description: 'Both claude-opus-5-6 ($1.40/$7.00) and claude-sonnet-5-6 ($0.70/$3.50) are LIVE on BeatAPI at 65% off official rates.',
+        options: [
+          { name: 'Claude Opus 5.6 (LIVE · $1.40/$7.00 · 65% Off)', value: 'claude-opus-5-6' },
+          { name: 'Claude Sonnet 5.6 (LIVE · $0.70/$3.50 · 65% Off)', value: 'claude-sonnet-5-6' },
+          { name: 'Claude Opus 5.5 (Legacy Parallel · $1.40/$7.00)', value: 'claude-opus-5-5' },
+          { name: 'Claude Sonnet 5.5 (Legacy Parallel · $0.70/$3.50)', value: 'claude-sonnet-5-5' },
+        ],
         displayOptions: { show: { operation: ['messages', 'cachedMessages'] } },
       },
       {
@@ -68,18 +74,19 @@ export class ClaudeOpus56 implements INodeType {
         if (op === 'probe') {
           const json = (await this.helpers.httpRequestWithAuthentication.call(this, 'beatApiApi', {
             method: 'GET',
-            url: 'https://api.beatapi.io/v1/models',
+            url: 'https://direct.beatapi.io/v1/models',
             json: true,
             timeout: 30000,
           })) as { data?: Array<{ id?: string }> };
           const ids = (json.data || []).map((m) => m.id || '').filter(Boolean).sort();
           const claudeIds = ids.filter((id) => /claude|opus/i.test(id));
           const opus56 = claudeIds.filter((id) => /5[-.]6/.test(id));
+          const recommended = opus56.includes('claude-opus-5-6') ? 'claude-opus-5-6' : (opus56[0] || 'claude-opus-5-6');
           output.push({
             json: {
               opus_5_6_detected: opus56.length > 0,
               opus_5_6_models: opus56,
-              recommended_live_model: opus56[0] || 'claude-opus-5-5',
+              recommended_live_model: recommended,
               live_claude_models: claudeIds,
             },
             pairedItem: { item: index },
@@ -87,7 +94,7 @@ export class ClaudeOpus56 implements INodeType {
           continue;
         }
 
-        const model = String(this.getNodeParameter('model', index) || 'claude-opus-5-5');
+        const model = String(this.getNodeParameter('model', index) || 'claude-opus-5-6');
         const prompt = String(this.getNodeParameter('prompt', index));
         const systemPrompt = String(this.getNodeParameter('systemPrompt', index) || '');
         const maxTokens = Number(this.getNodeParameter('maxTokens', index) || 1024);
@@ -105,7 +112,7 @@ export class ClaudeOpus56 implements INodeType {
 
         const json = await this.helpers.httpRequestWithAuthentication.call(this, 'beatApiApi', {
           method: 'POST',
-          url: 'https://api.beatapi.io/v1/messages',
+          url: 'https://direct.beatapi.io/v1/messages',
           headers: { 'anthropic-version': '2023-06-01' },
           body,
           json: true,

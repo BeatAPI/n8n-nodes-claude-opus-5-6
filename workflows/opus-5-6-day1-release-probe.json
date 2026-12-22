@@ -1,5 +1,5 @@
 {
-  "name": "Claude Opus 5.6 Day-1 Release Probe (BeatAPI /v1/models)",
+  "name": "Claude Opus 5.6 & Sonnet 5.6 Live Model Check (BeatAPI /v1/models)",
   "nodes": [
     {
       "id": "1",
@@ -32,14 +32,14 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://api.beatapi.io/v1/models",
+        "url": "https://direct.beatapi.io/v1/models",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth"
       }
     },
     {
       "id": "3",
-      "name": "Detect Opus 5.6 ID",
+      "name": "Verify Live Claude 5.6 IDs",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -67,7 +67,7 @@
       "main": [
         [
           {
-            "node": "Detect Opus 5.6 ID",
+            "node": "Verify Live Claude 5.6 IDs",
             "type": "main",
             "index": 0
           }
