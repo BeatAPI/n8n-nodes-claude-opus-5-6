@@ -1,6 +1,29 @@
 import { NodeOperationError } from 'n8n-workflow';
 import type { IDataObject, IExecuteFunctions, INodeExecutionData, INodeType, INodeTypeDescription } from 'n8n-workflow';
 
+export const OPUS_5_6_MODEL = 'claude-opus-5-6';
+export const SONNET_5_6_MODEL = 'claude-sonnet-5-6';
+export const DEFAULT_MODEL = OPUS_5_6_MODEL;
+
+export function classifyClaudeModels(ids: string[], defaultModel: string = DEFAULT_MODEL) {
+  const cleanIds = ids.filter((id) => typeof id === 'string' && id.length > 0).sort();
+  const claudeIds = cleanIds.filter((id) => /claude|opus|sonnet/i.test(id));
+  const opus56 = cleanIds.filter((id) => id === OPUS_5_6_MODEL);
+  const sonnet56 = cleanIds.filter((id) => id === SONNET_5_6_MODEL);
+  const opusDetected = opus56.length > 0;
+  const sonnetDetected = sonnet56.length > 0;
+  const recommended = opusDetected ? OPUS_5_6_MODEL : (sonnetDetected ? SONNET_5_6_MODEL : null);
+  return {
+    opus_5_6_detected: opusDetected,
+    sonnet_5_6_detected: sonnetDetected,
+    opus_5_6_models: opus56,
+    sonnet_5_6_models: sonnet56,
+    recommended_model: recommended,
+    default_model: defaultModel,
+    live_claude_models: claudeIds,
+  };
+}
+
 export class ClaudeOpus56 implements INodeType {
   description: INodeTypeDescription = {
     displayName: 'Claude Opus 5.6 (BeatAPI)',
@@ -78,17 +101,9 @@ export class ClaudeOpus56 implements INodeType {
             json: true,
             timeout: 30000,
           })) as { data?: Array<{ id?: string }> };
-          const ids = (json.data || []).map((m) => m.id || '').filter(Boolean).sort();
-          const claudeIds = ids.filter((id) => /claude|opus/i.test(id));
-          const opus56 = claudeIds.filter((id) => /5[-.]6/.test(id));
-          const recommended = opus56.includes('claude-opus-5-6') ? 'claude-opus-5-6' : (opus56[0] || 'claude-opus-5-6');
+          const ids = (json.data || []).map((m) => m.id || '').filter(Boolean);
           output.push({
-            json: {
-              opus_5_6_detected: opus56.length > 0,
-              opus_5_6_models: opus56,
-              recommended_live_model: recommended,
-              live_claude_models: claudeIds,
-            },
+            json: classifyClaudeModels(ids, DEFAULT_MODEL) as unknown as IDataObject,
             pairedItem: { item: index },
           });
           continue;
