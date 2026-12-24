@@ -122,7 +122,7 @@ test('node defaults to claude-opus-5-6, supports claude-sonnet-5-6, and points t
   assert.ok(optionValues.includes('claude-sonnet-5-6'));
 
   const cred = new BeatApiApi();
-  assert.equal(cred.documentationUrl, 'https://docs.beatapi.io/api-reference/text-api/claude-messages');
+  assert.equal(cred.documentationUrl, 'https://beatapi.io/docs/api-reference/text-api/claude-messages');
 });
 
 test('README passes strict blocklist and LIVE link checks', async () => {
@@ -133,7 +133,7 @@ test('README passes strict blocklist and LIVE link checks', async () => {
   }
   assert.ok(readme.includes('https://beatapi.io/claude-opus-5-6-api'));
   assert.ok(readme.includes('https://beatapi.io/claude-sonnet-5-6-api'));
-  assert.ok(readme.includes('https://docs.beatapi.io/api-reference/text-api/claude-messages'));
+  assert.ok(readme.includes('https://beatapi.io/docs/api-reference/text-api/claude-messages'));
   assert.ok(readme.includes('claude-opus-5-6'));
   assert.ok(readme.includes('claude-sonnet-5-6'));
 });
